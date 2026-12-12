@@ -1,0 +1,102 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 philosophy
+================================================== */
+/*----------------------------------
+  Layout
+-----------------------------------*/
+.layout-about-philosophy {
+  margin-block-start: rem(112px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(80px);
+  }
+}
+/*----------------------------------
+  about-philosophy__bg
+-----------------------------------*/
+.about-philosophy__bg {
+  background: linear-gradient(
+    90deg,
+    $gray-bg 0%,
+    $gray-bg percent(980, 1440),
+    $white percent(980, 1440),
+    $white 100%
+  );
+  @media (max-width: 900px) {
+    background: $gray-bg;
+  }
+}
+
+.about-philosophy__contents {
+  display: flex;
+  gap: calc(100% - (percent(680, 1100) + percent(360, 1100)));
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.about-philosophy__content {
+  width: percent(680, 1100);
+  padding-block: rem(76px) rem(66px);
+  @media (max-width: 900px) {
+    padding-block: 57px;
+    width: 100%;
+  }
+  @media (max-width: 767px) {
+    padding-block-end: rem(23px);
+  }
+}
+
+.about-philosophy__text {
+  margin-block-start: rem(62px);
+  @media (max-width: 767px) {
+    margin-block-start: 25px;
+  }
+}
+
+.about-philosophy__text p {
+  font-family: $base-font;
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: calc(38 / 16);
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: calc(32 / 14);
+  }
+}
+
+.about-philosophy__sign {
+  font-family: $base-font;
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: 2;
+  text-align: right;
+  margin-block-start: rem(28px);
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: calc(32 / 14);
+    margin-block-start: 17px;
+  }
+}
+.about-philosophy__sign-name {
+  margin-inline-start: rem(12px);
+  @media (max-width: 767px) {
+    margin-inline-start: 11px;
+  }
+}
+.about-philosophy__media {
+  aspect-ratio: 360 / 560;
+  width: percent(360, 1100);
+  height: auto;
+  @media (max-width: 900px) {
+    aspect-ratio: 335 / 306;
+    width: 100%;
+  }
+}
+
+.about-philosophy__media img {
+  object-fit: cover;
+}

@@ -1,0 +1,154 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 page-confirm（問い合わせ確認）
+================================================== */
+
+.layout-page-confirm {
+  margin-block-start: rem(52px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(25px);
+  }
+}
+
+// リスト（左固定・右可変のグリッド）
+.page-confirm__list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(31px);
+  margin-block-start: rem(87px);
+
+  @media (max-width: 767px) {
+    gap: rem(19px);
+    margin-block-start: rem(27px);
+  }
+}
+
+.page-confirm__item {
+  display: grid;
+  grid-template-columns: minmax(min-content, rem(176px)) 1fr;
+  gap: rem(16px);
+  align-items: start;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: rem(4px);
+  }
+}
+
+.page-confirm__term {
+  font-size: rem(15px);
+  font-weight: 500;
+  line-height: 2;
+  letter-spacing: -0.001em;
+  color: $black;
+}
+
+.page-confirm__required {
+  color: #e03c3c;
+  margin-inline-start: rem(2px);
+}
+
+.page-confirm__definition p {
+  font-size: rem(14px);
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: -0.001em;
+  color: $black;
+  word-break: break-all;
+}
+
+.page-confirm__term p,
+.page-confirm__definition p {
+  margin: 0;
+}
+
+.page-confirm__text {
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: calc(38 / 16);
+  @media (max-width: 767px) {
+    font-size: rem(14px);
+  }
+}
+
+.page-confirm__buttons {
+  margin-block-start: rem(35px);
+  width: 100%;
+}
+
+.page-confirm__buttons p {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.438rem, 0.227rem + 5.164vi, 4.875rem);
+
+  br {
+    display: none; /* CF7 の改行が flex レイアウトを崩すため */
+  }
+}
+
+.contact__submit-input,
+.contact__back-button {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0; /* flex で均等幅にするため */
+}
+
+.contact__submit-input {
+  display: inline-block;
+  padding: rem(20px) rem(10px) rem(18px);
+  border-radius: 0.25rem;
+  font-size: rem(18px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  background-color: $contact-btn-color;
+  color: $white;
+  border: rem(2px) solid $contact-btn-color;
+  transition: background-position 0.3s ease;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='5' height='8.745' viewBox='0 0 5 8.745'><path d='M14.739,10.567,11.43,7.26a.622.622,0,0,1,0-.883.63.63,0,0,1,.885,0l3.749,3.746a.624.624,0,0,1,.018.862l-3.765,3.773a.625.625,0,0,1-.885-.883Z' transform='translate(-11.246 -6.196)' fill='%23fff'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(50% + #{rem(45px)}) center;
+  background-size: rem(5px) rem(8.745px);
+
+  &:hover {
+    background-position: calc(50% + #{rem(50px)}) center;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 0.875rem;
+    padding: 0.8125rem clamp(1rem, -0.074rem + 5.369vi, 2.5rem) 0.625rem
+      clamp(1rem, -0.074rem + 5.369vi, 2.5rem);
+  }
+}
+
+.contact__back-button {
+  display: inline-block;
+  padding: 1.25rem rem(10px) 1.25rem;
+  border-radius: 0.25rem;
+  font-size: rem(18px);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  background-color: $white;
+  color: $contact-btn-color;
+  border: 0.0625rem solid $contact-btn-color;
+  transition: background-position 0.3s ease;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='5' height='8.745' viewBox='0 0 5 8.745'><path d='M12.754,10.567,16.063,7.26a.622.622,0,0,0,0-.883.63.63,0,0,0-.885,0l-3.749,3.746a.624.624,0,0,0-.018.862l3.765,3.773a.625.625,0,1,0,.885-.883Z' transform='translate(-11.246 -6.196)' fill='%23011950'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(50% - #{rem(25px)}) center;
+  background-size: rem(5px) rem(8.745px);
+
+  &:hover {
+    background-position: calc(50% - #{rem(30px)}) center;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 0.875rem;
+    padding: 0.8125rem clamp(1rem, -0.074rem + 5.369vi, 2.5rem) 0.625rem
+      clamp(1rem, -0.074rem + 5.369vi, 2.5rem);
+  }
+}

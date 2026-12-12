@@ -1,0 +1,140 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 pagination
+================================================== */
+.layout-pagination {
+  margin-block-start: rem(64px);
+  width: 88.06%;
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    width: 100%;
+    margin-block-start: rem(43px);
+  }
+}
+
+.wp-pagenavi {
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: rem(10px);
+  @media (max-width: 767px) {
+    justify-content: center;
+    gap: rem(6px);
+  }
+}
+
+.prev.page-numbers,
+.next.page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  width: rem(40px);
+  height: auto;
+  background-color: $white;
+  color: $header-icon;
+  border: none;
+  cursor: pointer;
+  font-size: rem(14px);
+  font-weight: 500;
+  font-family: $second-font;
+  transition: all 0.3s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+
+  // @media (max-width: 767px) {
+  //   width: clamp(rem(24px), rem(32px), rem(40px));
+  // }
+}
+
+.wp-pagenavi .previouspostslink {
+  color: $header-icon;
+  svg {
+    fill: currentColor; // 親要素のcolorプロパティを継承
+  }
+}
+
+.wp-pagenavi .nextpostslink {
+  color: $header-icon;
+
+  svg {
+    fill: currentColor; // 親要素のcolorプロパティを継承
+  }
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  width: rem(40px);
+  height: auto;
+  background-color: $gray-bg05;
+  color: $navMarker;
+  text-decoration: none;
+  font-size: rem(14px);
+  font-weight: 500;
+  font-family: $second-font;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  &:hover {
+    opacity: 0.8;
+  }
+
+  // @media (max-width: 767px) {
+  //   width: clamp(rem(24px), rem(32px), rem(40px));
+  // }
+}
+
+.page-numbers.current {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  width: rem(40px);
+  height: auto;
+  background-color: #1a2c68;
+  color: $white;
+  font-size: rem(14px);
+  font-weight: bold;
+  font-family: $second-font;
+  transition: all 0.3s ease;
+  @media (max-width: 767px) {
+    // width: clamp(rem(24px), rem(32px), rem(40px));
+  }
+}
+
+// オプション: ページ数表示（必要に応じて使用）
+.wp-pagenavi .pages {
+  display: none; // デフォルトで非表示
+}
+
+// オプション: 先頭・最後へのリンク（必要に応じて使用）
+.wp-pagenavi .first,
+.wp-pagenavi .last {
+  display: none; // デフォルトで非表示
+}
+
+// ボーダーラインを打ち消す
+.page-numbers.dots,
+.page-numbers.prev,
+.page-numbers.next {
+  border: none;
+}

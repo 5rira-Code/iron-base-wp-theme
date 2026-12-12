@@ -1,0 +1,40 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 service
+================================================== */
+.layout-service {
+  padding-block: 136px;
+  @media (max-width: 767px) {
+    padding-block: 57px;
+  }
+}
+
+.service {
+  background: #e7e7e7;
+}
+/*----------------------------------
+  service__title
+-----------------------------------*/
+.service__title {
+  text-align: right;
+  @media (max-width: 767px) {
+    text-align: left;
+  }
+}
+
+/*----------------------------------
+  service__cards
+-----------------------------------*/
+.service__cards {
+  margin-block-start: 55px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  @media (max-width: 767px) {
+    margin-block-start: 27px;
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}

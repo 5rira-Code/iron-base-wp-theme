@@ -1,0 +1,17 @@
+@use '../../foundation';
+@use '../../global' as *;
+/* ==================================================
+  🎯news-archive-fv
+================================================== */
+.news-archive-fv .page-fv__pic {
+  @media (max-width: 767px) {
+    padding-block-start: rem(79px);
+  }
+}
+
+.news-archive-fv .page-fv__pickup {
+  @media (max-width: 767px) {
+    padding-inline-start: rem(8px);
+    max-width: rem(181px);
+  }
+}

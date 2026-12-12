@@ -1,0 +1,241 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 contact
+================================================== */
+.contact {
+  overflow-x: hidden;
+  height: 27.875rem;
+  @media (max-width: 900px) {
+    height: auto;
+  }
+}
+/*----------------------------------
+  serviceページ
+-----------------------------------*/
+.layout-contact-service {
+  margin-block-start: 4.5rem;
+  @media (max-width: 767px) {
+    margin-block-start: 2.375rem;
+  }
+}
+/*----------------------------------
+  newsページ
+-----------------------------------*/
+.contact-news {
+  margin-block-start: 7.5rem;
+  @media (max-width: 767px) {
+    margin-block-start: 5.0625rem;
+  }
+}
+/*----------------------------------
+  news-syousaiページ
+-----------------------------------*/
+.layout-contact-news-syousai {
+  margin-block-start: 5.1875rem;
+  @media (max-width: 767px) {
+    margin-block-start: 4.25rem;
+  }
+}
+
+.layout-contact-works {
+  margin-block-start: rem(119px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(78px);
+  }
+}
+
+/*----------------------------------
+  works-syousaiページ
+-----------------------------------*/
+.contact-works-syousai {
+  margin-block-start: 7.5rem;
+  @media (max-width: 767px) {
+    margin-block-start: 5.0625rem;
+  }
+}
+
+.contact__box {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    $white 0%,
+    $white 50%,
+    $black02 50%,
+    $black02 100%
+  );
+  @media (max-width: 900px) {
+    background: linear-gradient(90deg, $black02 0%, $black02 100%);
+    height: inherit;
+  }
+}
+
+.contact__inner {
+  height: inherit;
+}
+
+.contact__body {
+  display: flex;
+  height: inherit;
+  @media (max-width: 900px) {
+    flex-direction: column-reverse;
+  }
+}
+
+/*----------------------------------
+  画像
+-----------------------------------*/
+.contact__media {
+  aspect-ratio: 820 / 446;
+  width: 100vw;
+  margin-inline-start: calc(50% - 50vw);
+  min-width: 0;
+  @media (max-width: 900px) {
+    aspect-ratio: 375 / 240;
+    min-width: auto;
+  }
+}
+.contact__pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/*----------------------------------
+  テキスト部分
+-----------------------------------*/
+.contact__panel {
+  width: 100%;
+  max-width: 28.125rem;
+  background-color: $black02;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1.25rem;
+  @media (max-width: 900px) {
+    width: 100%;
+    max-width: none;
+    flex-shrink: 1;
+    padding-block: 4.5625rem;
+  }
+}
+.contact__panelInner {
+  text-align: center;
+  @media (max-width: 900px) {
+    width: fit-content;
+  }
+}
+.contact__lead {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: calc(30 / 18);
+  color: $white;
+  @media (max-width: 767px) {
+    font-size: 0.875rem;
+    line-height: calc(30 / 14);
+    text-align: center;
+  }
+}
+.contact__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-block-start: 1.8125rem;
+  @media (max-width: 767px) {
+    margin-block-start: 2.125rem;
+  }
+}
+.contact__btn {
+  padding: 1.4375rem 1.3125rem 1.3125rem;
+  display: inline-flex;
+  width: fit-content;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  border: rem(1px) solid $white;
+  border-radius: 0.25rem;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+  @media (max-width: 767px) {
+    padding: 1.375rem 0.625rem 1.1875rem;
+    gap: 0.625rem;
+  }
+}
+.contact__btn i {
+  font-size: 1.375rem;
+  color: $white;
+  @media (max-width: 767px) {
+    font-size: 1rem;
+  }
+}
+.contact__btnText {
+  font-family: $base-font;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1;
+  color: $white;
+  transition: color 0.5s ease;
+  @media (max-width: 767px) {
+    font-size: 1rem;
+  }
+}
+
+// ボタン反転アニメーション
+.contact__btn.slide-btn {
+  background-color: $black02;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.contact__btn.slide-btn::after {
+  background: $white;
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: '';
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: all 0.5s ease;
+  transition-property: transform;
+  z-index: -1;
+}
+.contact__btn.slide-btn:hover {
+  .contact__btnText {
+    color: $black;
+  }
+  i {
+    color: $black;
+  }
+}
+.contact__btn.slide-btn:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.contact__note {
+  font-family: $base-font;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: calc(30 / 14);
+  color: $white;
+  margin-block-start: 1rem;
+  @media (max-width: 767px) {
+    font-size: 0.75rem;
+    line-height: calc(30 / 12);
+    margin-block-start: 0.4375rem;
+    padding-inline-start: 0.125rem;
+  }
+}

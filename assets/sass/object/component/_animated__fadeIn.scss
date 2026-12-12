@@ -1,0 +1,34 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+
+================================================== */
+.animated__fadeIn-up {
+  // before (出現前)
+  opacity: 0;
+  translate: 0 rem(-40px);
+  transition: opacity 0.3s ease, translate 0.3s ease;
+
+  // after (出現後)
+  &.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ==================================================
+  🎯 下からフェードイン
+================================================== */
+.animated__fadeIn-down {
+  // before (出現前)
+  opacity: 0;
+  translate: 0 rem(40px);
+  transition: opacity 0.3s ease, translate 0.3s ease;
+
+  // after (出現後)
+  &.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

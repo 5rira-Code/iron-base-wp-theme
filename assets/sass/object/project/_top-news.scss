@@ -1,0 +1,16 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 top-news
+================================================== */
+.top-news {
+  background: $gray-bg06;
+}
+
+.layout-top-news {
+  padding-block: rem(170px) rem(160px);
+  @media (max-width: 767px) {
+    padding-block: rem(67px) rem(69px);
+  }
+}

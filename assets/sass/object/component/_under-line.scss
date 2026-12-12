@@ -1,0 +1,21 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 under-line
+================================================== */
+.under-line-hover {
+  &:hover .under-line {
+    background-size: 200% rem(1px);
+  }
+}
+
+.under-line {
+  display: inline;
+  padding-bottom: 0.25em;
+  background: linear-gradient(to top, currentColor rem(2px), transparent 99%)
+    no-repeat;
+  transition: all 0.5s ease-out;
+  background-position: 0% 100%;
+  background-size: 0% rem(1px);
+}

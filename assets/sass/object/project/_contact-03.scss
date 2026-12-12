@@ -1,0 +1,75 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 contact-03
+================================================== */
+
+// レイアウト
+.layout-contact-03 {
+  margin-block-start: rem(61px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(95px);
+  }
+}
+
+// タイトル
+.contact-03__title {
+  font-family: $second-font;
+  font-size: rem(40px);
+  font-weight: 700;
+  line-height: calc(50 / 40);
+  color: $black;
+
+  @media (max-width: 767px) {
+    font-size: rem(24px);
+    line-height: calc(30 / 24);
+  }
+}
+
+// コンテンツ
+.contact-03__content {
+  margin-block-start: rem(21px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(6px);
+  }
+}
+
+// リード文
+.contact-03__lead {
+  font-size: rem(18px); // 1.125rem = 18px
+  font-weight: 500;
+  line-height: calc(38 / 18);
+  color: $black;
+
+  @media (max-width: 767px) {
+    font-size: rem(14px);
+    line-height: calc(38 / 14);
+  }
+}
+
+// テキスト
+.contact-03__text {
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: calc(38 / 16);
+  color: $black;
+
+  @media (max-width: 767px) {
+    font-size: rem(14px);
+    line-height: calc(32 / 14);
+  }
+}
+
+.contact-03__text--first {
+  margin-block-start: rem(28px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(14px);
+  }
+}
+
+// ボタンラップ
+.contact-03__btn-wrap {
+  text-align: center;
+  margin-block-start: rem(32px);
+}

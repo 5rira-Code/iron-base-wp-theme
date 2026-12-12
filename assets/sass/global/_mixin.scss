@@ -1,0 +1,183 @@
+@use "./breakpoints" as *;
+
+//===========================================
+//   container
+//===========================================
+@mixin container($width) {
+  max-width: $width;
+  margin-inline: auto;
+}
+
+@mixin padding {
+  padding-right: 5%;
+  padding-left: 5%;
+}
+@mixin padding2 {
+  padding-right: 10%;
+  padding-left: 10%;
+}
+
+//===========================================
+// ブレイクポイントの設定
+//===========================================
+@mixin mq($mediaquery: md) {
+  @media #{map-get($mediaqueries, $mediaquery)} {
+    @content;
+  }
+}
+
+//===========================================
+/* ----- line-height, letter-spacing ----- */
+//===========================================
+@mixin tracking($tracking) {
+  letter-spacing: ($tracking / 1000) + em;
+}
+
+@mixin lineheight($fontsize, $line) {
+  line-height: $line / $fontsize;
+}
+
+//===========================================
+/* ----- hover ----- */
+//===========================================
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  @media (hover: none) {
+    &:active {
+      @content;
+    }
+  }
+}
+
+//===========================================
+/* ----- animation ----- */
+//===========================================
+@mixin animation(
+  $name,
+  $duration: 1s,
+  $timing-function: ease,
+  $delay: 0s,
+  $iteration-count: 1,
+  $direction: normal,
+  $fill-mode: forwards
+) {
+  animation: {
+    name: $name;
+    duration: $duration;
+    timing-function: $timing-function;
+    delay: $delay;
+    iteration-count: $iteration-count;
+    direction: $direction;
+    fill-mode: $fill-mode;
+  }
+}
+
+//===========================================
+/* ----- supports ----- */
+//===========================================
+@mixin supports($property, $value) {
+  $style: '#{$property} : #{$value}';
+  $style: '(#{$style})';
+
+  @supports (#{$style}) {
+    #{$property}: #{$value};
+    @content;
+  }
+}
+
+@mixin unsupports($property, $value) {
+  $style: '#{$property} : #{$value}';
+  $style: '(#{$style})';
+
+  @supports not (#{$style}) {
+    @content;
+  }
+}
+// @include supports(background-image, url(../image/fv/fv.webp));
+
+//===========================================
+// 文字が溢れた際の表示を … にする
+//===========================================
+@mixin line-truncate() {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+// p{
+//   @include line-truncate();
+// }
+
+//===========================================
+// 文字が溢れた際の表示を … にする（複数行対応, Chrome/Safariのみ）
+//===========================================
+@mixin lines-truncate($lines: 3) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+}
+
+// 呼び出し方
+// p{
+//   width: 400px;
+//   @include lines-truncate(3);
+// }
+
+//===========================================
+// @font-faceの設定
+// @font-faceを用いてダウンロードしたWebフォントを簡単に扱えるようにしたmixin。
+//===========================================
+@mixin font-face(
+  $family,
+  $path,
+  $weight: normal,
+  $style: normal,
+  $exts: eot woff2 woff ttf svg
+) {
+  $src: null;
+
+  $extmods: (
+    eot: '?',
+    svg: '#' + str-replace($family, ' ', '_'),
+  );
+
+  $formats: (
+    otf: 'opentype',
+    ttf: 'truetype',
+  );
+
+  @each $ext in $exts {
+    $extmod: if(
+      map-has-key($extmods, $ext),
+      $ext + map-get($extmods, $ext),
+      $ext
+    );
+    $format: if(map-has-key($formats, $ext), map-get($formats, $ext), $ext);
+    $src: append(
+      $src,
+      url(quote($path + '.' + $extmod)) format(quote($format)),
+      comma
+    );
+  }
+
+  @font-face {
+    font-family: quote($family);
+    font-style: $style;
+    font-weight: $weight;
+    src: $src;
+  }
+}
+// 第1引数にフォント名(font-family)を指定
+// 第2引数にフォントファイルへの相対パスを指定
+// 第3引数に文字の太さ(font-weight)を指定
+// 第4引数に書体(font-style)を指定
+// 第5引数に対応するフォントファイルの拡張子を指定
+// 使い方
+// @include font-face('Lora', 'fonts/Lora', 400, italic, ttf);
+
+// @include font-face('Samplinal', 'fonts/Samplinal', bold, normal, eot woff2 woff);

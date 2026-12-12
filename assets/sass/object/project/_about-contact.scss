@@ -1,0 +1,13 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 about-contact
+================================================== */
+
+.layout-about-contact {
+  margin-block-start: 120px;
+  @media (max-width: 767px) {
+    margin-block-start: 79px;
+  }
+}

@@ -1,0 +1,49 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.8125rem 5rem 0.625rem 5.25rem;
+  background-color: $white;
+  border: 0.0625rem solid $blue;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: $blue;
+  text-align: center;
+  cursor: pointer;
+  @media (max-width: 340px) {
+    padding: 0.8125rem 2rem 0.625rem 2rem;
+  }
+
+  &:hover {
+    i {
+      transform: translateX(-0.3125rem);
+    }
+  }
+}
+
+.back-btn i {
+  // アイコン（i要素）を相対位置にして、上方向に1pxずらしている
+  position: relative;
+  top: rem(-1px);
+  font-size: 0.5625rem;
+  transition: transform 0.3s ease;
+}
+
+// お問い合わせ共通ボタン
+.back-btn.back-btn--contact {
+  background-color: $contact-btn-color;
+  color: $white;
+  border: 0.0625rem solid $light-blue-border;
+  padding: 0.8125rem 3rem;
+  @media (max-width: 767px) {
+    padding: 0.8125rem 2rem;
+  }
+}
+
+

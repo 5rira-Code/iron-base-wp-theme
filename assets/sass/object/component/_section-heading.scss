@@ -1,0 +1,41 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 section-heading
+================================================== */
+.section-heading__ja {
+  font-family: $base-font;
+  font-size: rem(16px);
+  font-weight: 700;
+  line-height: 1;
+  color: $blue;
+  @media (max-width: 767px) {
+    font-size: 12px;
+  }
+}
+.section-heading__en {
+  display: flex;
+  column-gap: rem(20px);
+  align-items: center;
+  margin-block-start: rem(9px);
+
+  font-family: $second-font;
+  font-size: rem(40px);
+  font-weight: 700;
+  line-height: calc(45 / 41);
+  letter-spacing: -0.01em;
+  @media (max-width: 767px) {
+    column-gap: 10.5px;
+    margin-block-start: 0;
+    font-size: 26px;
+    line-height: 1.6;
+  }
+  &::after {
+    content: '';
+    display: inline-block;
+    width: rem(60px);
+    height: rem(2px);
+    background-color: $black;
+  }
+}

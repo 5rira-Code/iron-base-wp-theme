@@ -1,0 +1,16 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 片側から出現のアニメーション
+================================================== */
+.animated__clipView {
+  // before (出現前)
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s ease;
+
+  // after (出現後)
+  &.js-show {
+    clip-path: inset(0 0 0 0);
+  }
+}

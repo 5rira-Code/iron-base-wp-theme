@@ -1,0 +1,32 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 inner
+================================================== */
+.inner {
+  width: min(calc(#{rem(1100px)} + #{rem(20px)} * 2), 100%);
+  padding-inline: rem(20px);
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    max-width: 600px;
+  }
+}
+
+.inner-sm {
+  width: min(calc(#{rem(840px)} + #{rem(20px)} * 2), 100%);
+  padding-inline: rem(20px);
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    max-width: 600px;
+  }
+}
+
+.inner-xs {
+  width: min(calc(#{rem(640px)} + #{rem(20px)} * 2), 100%);
+  padding-inline: rem(20px);
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    max-width: 600px;
+  }
+}

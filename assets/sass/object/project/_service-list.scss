@@ -1,0 +1,208 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 service-list
+================================================== */
+.layout-service-list {
+  margin-block-start: 111px;
+  @media (max-width: 767px) {
+    margin-block-start: 74px;
+  }
+}
+.service-block {
+  overflow-x: hidden;
+}
+// 修理・整備
+.layout-service-block--02 {
+  margin-block-start: 71px;
+  @media (max-width: 767px) {
+    margin-block-start: 17px;
+  }
+}
+// 車検・点検
+.layout-service-block--03 {
+  margin-block-start: 71px;
+  @media (max-width: 767px) {
+    margin-block-start: 8px;
+  }
+}
+
+.service-block__bg {
+  background: linear-gradient(
+    90deg,
+    $gray-bg 0%,
+    $gray-bg 50%,
+    $white 50%,
+    $white 100%
+  );
+  @media (max-width: 950px) {
+    background: none;
+    background: $gray-bg;
+  }
+}
+
+.service-block__top {
+  display: flex;
+  align-items: stretch;
+  @media (max-width: 950px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/*----------------------------------
+  テキスト部分
+-----------------------------------*/
+.service-block__content {
+  width: percent(510, 1100);
+  flex-shrink: 0;
+  padding-block: 70px;
+  @media (max-width: 950px) {
+    width: 100%;
+    flex-shrink: 1;
+    padding-block: 53px 0;
+  }
+}
+
+.service-block__content-inner {
+  max-width: 400px;
+  @media (max-width: 950px) {
+    max-width: none;
+  }
+}
+.service-block__kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  @media (max-width: 767px) {
+    gap: 9px;
+  }
+}
+.service-block__num {
+  font-family: $second-font;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: calc(60 / 40);
+  color: $blue;
+  @media (max-width: 767px) {
+    font-size: 32px;
+    line-height: calc(60 / 32);
+  }
+}
+
+.service-block__bar {
+  display: block;
+  aspect-ratio: 1 / 34;
+  width: 1px;
+  height: auto;
+  background-color: $black;
+  @media (max-width: 767px) {
+    aspect-ratio: 1 / 30;
+  }
+}
+
+.service-block__title {
+  font-family: $base-font;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: calc(40 / 28);
+  margin-block-start: 23px;
+  @include lines-truncate(2);
+  @media (max-width: 767px) {
+    font-size: 20px;
+    line-height: calc(40 / 20);
+    margin-block-start: 10px;
+  }
+}
+
+.service-block__lead {
+  font-family: $base-font;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: calc(46 / 22);
+  margin-block-start: 8px;
+  @include lines-truncate(3);
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: calc(32 / 14);
+  }
+}
+
+/*----------------------------------
+  画像
+-----------------------------------*/
+.service-block__media {
+  aspect-ratio: 760 / 600;
+  width: 100vh;
+  margin-inline-end: calc(50% - 50vw);
+  height: 500px;
+  min-width: 0;
+  @media (max-width: 950px) {
+    aspect-ratio: 355 / 223.33;
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    margin-block-start: 13px;
+  }
+}
+.service-block__picture {
+  width: 100%;
+  height: 100%;
+}
+.service-block__img {
+  object-fit: cover;
+}
+/*----------------------------------
+  下層テキスト
+-----------------------------------*/
+.service-block__bottom {
+  margin-block-start: 26px;
+  padding-block-end: 70px;
+  @media (max-width: 950px) {
+    margin-block-start: 7px;
+    padding-block-end: 53px;
+  }
+}
+.service-block__featuresHead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  @media (max-width: 767px) {
+    gap: 10px;
+  }
+}
+.service-block__featuresEn {
+  font-family: $second-font;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: calc(40 / 22);
+  letter-spacing: -0.03em;
+  @media (max-width: 767px) {
+    font-size: 18px;
+    line-height: calc(40 / 18);
+  }
+}
+.service-block__featuresJa {
+  font-family: $base-font;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: calc(40 / 12);
+  color: $tag01-color;
+  @media (max-width: 767px) {
+    font-size: 10px;
+    line-height: calc(40 / 10);
+  }
+}
+.service-block__featuresBody {
+  margin-block-start: 5px;
+}
+.service-block__text {
+  font-family: $base-font;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: calc(38 / 16);
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: calc(32 / 14);
+  }
+}

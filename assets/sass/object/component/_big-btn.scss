@@ -1,0 +1,41 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+.big-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1.25rem 11.4375rem 1.25rem 10.5rem;
+  border-radius: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  background-color: $contact-btn-color;
+  color: $white;
+  border: 0.0625rem solid $light-blue-border;
+  transition: transform 0.3s ease;
+
+  @media (max-width: 767px) {
+    font-size: 0.875rem;
+    padding: 0.8125rem 5.875rem 0.625rem 5.875rem;
+  }
+
+  @media (max-width: 340px) {
+    padding: 0.8125rem clamp(1rem, 12vw, 5.875rem) 0.625rem clamp(1rem, 12vw, 5.875rem);
+  }
+
+  i {
+    font-size: 0.5625rem;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    i {
+      transform: translateX(-0.3125rem);
+    }
+  }
+}
+

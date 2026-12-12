@@ -1,0 +1,80 @@
+@use './global' as *;
+@use './foundation';
+
+// component
+@use './object/component/inner';
+@use './object/component/sns-lists';
+@use './object/component/top-heading';
+@use './object/component/read-more01';
+@use './object/component/read-more02';
+@use './object/component/card01';
+@use './object/component/tag';
+@use './object/component/date';
+@use './object/component/under-line';
+@use './object/component/back-btn';
+@use './object/component/animated__clipView';
+@use './object/component/animated__fadeIn';
+@use './object/component/hover';
+@use './object/component/news';
+@use './object/component/big-btn';
+@use './object/component/works-list';
+
+// component下層ページ
+@use './object/component/section-heading';
+@use './object/component/p-wrap';
+@use './object/component/page-fv';
+@use './object/component/subpage-hero';
+@use './object/component/pagination';
+@use './object/component/sticky-panel';
+@use './object/component/breadcrumb';
+
+// project
+@use './object/project/header';
+@use './object/project/main-fv';
+@use './object/project/top-about';
+@use './object/project/service';
+@use './object/project/top-works';
+@use './object/project/top-news';
+@use './object/project/contact';
+@use './object/project/footer';
+@use './object/project/contact-form';
+
+// project下層ページ(about)
+@use './object/project/layout-main';
+@use './object/project/about-fv';
+@use './object/project/about-subpage-hero';
+@use './object/project/about-philosophy';
+@use './object/project/about-access';
+@use './object/project/about-company-profile';
+@use './object/project/about-swiper';
+@use './object/project/about-contact';
+
+// project下層ページ(service)
+@use './object/project/service-subpage-hero';
+@use './object/project/service-list';
+
+// 下層ページ(news)
+@use './object/project/news-archive-fv';
+@use './object/project/news-archive';
+
+// 下層ページ(news-detail)
+@use './object/project/news-detail';
+@use './object/project/single-news';
+
+// 下層ページ(works-archive)
+@use './object/project/works-archive';
+// 下層ページ(works-syosai)
+@use './object/project/works-syosai';
+
+// 下層ページ(contact-03)
+@use './object/project/contact-03';
+
+// 下層ページ(confirm)
+@use './object/project/page-confirm';
+
+// 下層ページ(404)
+@use './object/project/error-404';
+
+// 下層ページ(category)
+@use './object/project/post';
+@use './object/project/category-news';

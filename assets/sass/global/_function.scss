@@ -1,0 +1,96 @@
+
+
+//===========================================
+// 数値から単位を取り除く
+//===========================================
+@function strip-unit($number) {
+  @if type-of($number) == 'number' and not unitless($number) {
+    @return $number / ($number * 0 + 1);
+  }
+
+  @return $number;
+}
+
+//===========================================
+// px→remの計算
+//===========================================
+// 第1引数に指定したいピクセル値を指定
+// 第2引数に基準となるルートのfont-size値（デフォルトでは16px）を指定
+@function rem($px, $base: 16px) {
+  $value: $px;
+
+  // 単位がpx以外の場合は警告を出してそのまま返す
+  @if (unit($px) != 'px') {
+    @warn 'rem()の引数にpx以外の値を指定しても計算できません';
+    @return $value;
+  }
+
+  $value: (strip-unit($px) / strip-unit($base)) * 1rem;
+
+  @return $value;
+}
+
+//===========================================
+// px→vwの計算
+//===========================================
+// 第1引数に指定したいピクセル値を指定
+// 第2引数に基準となる画面幅（デザインカンプの横幅）を指定
+
+@function vw($px, $base: 375px) {
+  $value: $px;
+
+  // 単位がpx以外の場合は警告を出してそのまま返す
+  @if (unit($px) != 'px') {
+    @warn 'vw()の引数にpx以外の値を指定しても計算できません';
+    @return $value;
+  }
+
+  $value: (strip-unit($px) / strip-unit($base)) * 100vw;
+
+  @return $value;
+}
+
+//===========================================
+// px を em に変換する関数
+//===========================================
+// 基準となるフォントサイズ（デフォルトで 16px）
+$base-font-size: 16px;
+@function px-to-em($px-value, $context: $base-font-size) {
+  @return calc($px-value / $context) * 1em;
+}
+
+//=====================================
+//  Sassで％を計算する関数
+//=====================================
+@function percent($value, $total:2000) {
+  @if $total == 0 {
+    @warn "0除算はできません。";
+    @return 0%;
+  }
+
+  @return ($value / $total) * 100%;
+}
+// 使い方例
+// $width: 300px;
+// $container: 1200px;
+
+// .element {
+//   width: percent($width, $container); // → 25%
+// }
+
+//=====================================
+//  1. Sass関数（vw基準）
+//=====================================
+@function vw-percent($value, $base-vw: 2000) {
+  @if $base-vw == 0 {
+    @warn "0除算はできません。";
+    @return 0vw;
+  }
+
+  @return ($value / $base-vw) * 100vw;
+}
+// $base-vw:を記入
+// 使い方
+// .hero-title {
+//   font-size: vw-percent(48); // → デフォルト2000vw基準で計算される
+// }

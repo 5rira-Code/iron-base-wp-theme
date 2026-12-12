@@ -1,0 +1,12 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 about-subpage-hero
+================================================== */
+.layout-about-subpage-hero {
+  margin-block-start: rem(50px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(23px);
+  }
+}

@@ -1,0 +1,13 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 service-subpage-hero
+================================================== */
+
+.layout-service-subpage-hero {
+  margin-block-start: rem(50px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(22px);
+  }
+}

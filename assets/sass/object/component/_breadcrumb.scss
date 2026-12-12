@@ -1,0 +1,44 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 breadcrumb
+================================================== */
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  font-family: $base-font;
+  font-size: rem(15px);
+  line-height: calc(20 / 15);
+  padding-inline: rem(34px);
+  @media (max-width: 767px) {
+    font-size: 10px;
+    line-height: calc(13 / 10);
+  }
+}
+
+.breadcrumb .home,
+.breadcrumb .post,
+.breadcrumb .post-works-archive {
+  font-size: rem(15px);
+  font-weight: 500;
+  line-height: calc(20 / 15);
+  color: $date-color;
+  @media (max-width: 767px) {
+    font-size: 10px;
+    line-height: calc(13 / 10);
+  }
+}
+
+.breadcrumb .current-item {
+  @include lines-truncate(1);
+  color: $black;
+}
+
+.breadcrumb__between {
+  display: inline-block;
+  width: rem(20px);
+  height: rem(1px);
+  margin-inline: rem(8px);
+  background-color: $date-color;
+}

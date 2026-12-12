@@ -1,0 +1,16 @@
+/*
+Theme Name: IRON BASE
+Description: IRON BASE のトップページを刷新したテーマ。配色はジム実写の照明色から採った ember (#E07A28) を単一アクセントに固定し、Archivo + Zen Kaku Gothic New で構成。トップページは旧 style.css を読み込まないクリーンルーム構成。
+Text Domain: iron-base
+Version: 1.0.0
+*/
+
+/*
+ * このファイルはテーマ情報のヘッダー専用です。実スタイルは3つに分かれています。
+ *
+ *   assets/css/iron-shell.css  ヘッダー・ドロワー・フッター・ボタン（全ページ）
+ *   assets/css/iron-front.css  トップページ専用（旧 style.css は読み込まない）
+ *   assets/css/style.css       旧テーマのスタイル（下層ページのみ読み込む）
+ *
+ * 読み込みの出し分けは functions.php の iron_base_assets() を参照。
+ */

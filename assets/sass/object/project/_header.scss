@@ -1,0 +1,264 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 header
+================================================== */
+
+.header {
+  position: fixed;
+  z-index: 101;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: $white;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: inherit;
+}
+
+/*----------------------------------
+  ロゴ
+-----------------------------------*/
+.header__logo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 111;
+  width: 100%;
+  max-width: 257px;
+  color: $black02;
+
+  @media (max-width: 767px) {
+    max-width: 114.72px;
+  }
+}
+
+.header__logo.js-show {
+  color: $white;
+}
+
+.header__logo a svg {
+  aspect-ratio: 257 / 80;
+  width: 100%;
+  height: auto;
+  transition: 0.3s ease;
+
+  @media (max-width: 767px) {
+    aspect-ratio: 114.72 / 80;
+  }
+}
+
+/*----------------------------------
+  header__nav
+-----------------------------------*/
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: 26px;
+  background-color: $white;
+  width: 100%;
+  height: inherit;
+  @media (max-width: 950px) {
+    column-gap: 10px;
+  }
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+.header__list {
+  display: flex;
+  align-items: center;
+  height: inherit;
+}
+.header__list-item {
+  height: inherit;
+}
+.header__list-item a {
+  padding-inline: 25px;
+  height: inherit;
+  display: flex;
+  align-items: center;
+  height: inherit;
+  @media (max-width: 1000px) {
+    padding-inline: 15px;
+  }
+  @media (max-width: 800px) {
+    padding-inline: 7.5px;
+  }
+}
+
+/*----------------------------------
+  header__btn
+-----------------------------------*/
+.header__btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 10px;
+  padding-inline: 41px;
+  height: inherit;
+  background-color: $contact-btn-color;
+  transition: all 0.3s ease;
+  color: $white;
+  @media (max-width: 950px) {
+    padding-inline: 15px;
+  }
+}
+.header__contact-icon {
+  font-size: 22px;
+}
+
+/*----------------------------------
+  ハンバーガーボタン
+-----------------------------------*/
+.header__icon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 110;
+  aspect-ratio: 1;
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.header__icon--bar {
+  display: flex;
+  flex-direction: column;
+  row-gap: 7px;
+  width: 25px;
+}
+.header__icon--bar1 {
+  width: 25px;
+  height: 1px;
+  background-color: $header-icon;
+  transition: all 0.3s ease;
+}
+.header__icon--bar2 {
+  width: 25px;
+  height: 1px;
+  background-color: $header-icon;
+  transition: all 0.3s ease;
+}
+.header__icon--bar3 {
+  width: 17px;
+  height: 1px;
+  background-color: $header-icon;
+  transition: all 0.3s ease;
+}
+
+.header__icon.js-show {
+  .header__icon--bar1 {
+    rotate: 45deg;
+    translate: 0 1.5px;
+    background-color: $white;
+  }
+  .header__icon--bar2 {
+    rotate: -45deg;
+    translate: 0 -6.5px;
+    background-color: $white;
+  }
+  .header__icon--bar3 {
+    display: none;
+  }
+}
+
+/* ==================================================
+  ヘッダーのテキスト
+================================================== */
+.header__text {
+  font-family: $base-font;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: calc(21 / 16);
+  text-transform: uppercase;
+}
+
+/* ==================================================
+  drawer
+================================================== */
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  height: 100dvh;
+  background-color: $drawer-bg;
+
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  // 右下を中心に小さい円
+  clip-path: circle(0 at 100% 100%);
+
+  transition:
+    clip-path 0.45s,
+    opacity 0.25s ease,
+    visibility 0s linear 0.45s; // 閉じ切ってからhiddenに
+
+  &.js-show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: circle(150vmax at 100% 100%);
+    transition:
+      clip-path 0.45s ease,
+      opacity 0.25s ease,
+      visibility 0s;
+  }
+}
+
+.drawer__inner {
+  padding: 160px 10px;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.drawer__navs {
+  display: flex;
+  flex-direction: column;
+  row-gap: 50px;
+  width: 77.465%;
+  margin-inline: auto;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.5s;
+}
+
+.drawer.js-show {
+  & .drawer__navs {
+    opacity: 1;
+  }
+}
+
+.drawer__nav {
+  width: 100%;
+  border-top: 1px solid $border1;
+}
+.drawer__list a {
+  display: block;
+  padding-block: 12px;
+
+  font-family: $base-font;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: calc(19 / 14);
+  color: $white;
+  text-transform: uppercase;
+  border-bottom: 1px solid $border1;
+}

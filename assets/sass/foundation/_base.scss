@@ -1,0 +1,69 @@
+@use '../global/' as *;
+#wpadminbar {
+  top: auto;
+  bottom: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 80px;
+}
+
+body {
+  font-family: $base-font;
+  color: $black;
+}
+
+body.page-id-11 {
+  background-color: $main-bg;
+}
+
+img,
+a,
+span {
+  display: inline-block;
+}
+
+picture {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  vertical-align: bottom;
+}
+
+li {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  background: none;
+  border: none;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+// PCでは電話番号のクリックを無効にする
+a[href^='tel:'] {
+  pointer-events: auto;
+  @media (min-width: 768px) {
+    pointer-events: none;
+  }
+}

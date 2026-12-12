@@ -1,0 +1,55 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 works
+================================================== */
+.top-works {
+  background-color: $section-bg;
+}
+
+.works.works--archive {
+  background-color: transparent;
+}
+
+/*----------------------------------
+  Layout
+-----------------------------------*/
+.layout-top-works {
+  padding-block: rem(144px);
+  @media (max-width: 767px) {
+    padding-block: rem(66px);
+  }
+}
+
+/*----------------------------------
+  works__inner
+-----------------------------------*/
+.top-works__inner {
+  @media (max-width: 767px) {
+    padding-inline: 0;
+  }
+}
+
+/*----------------------------------
+  works__title
+-----------------------------------*/
+.top-works__title {
+  @media (max-width: 767px) {
+    padding-inline: rem(20px);
+  }
+}
+
+/*----------------------------------
+  top-works__btn
+-----------------------------------*/
+.top-works__btn {
+  text-align: right;
+  width: 92.9091%;
+  margin-inline: auto;
+  margin-block-start: rem(50px);
+  @media (max-width: 767px) {
+    width: 79.201%;
+    margin-block-start: rem(30px);
+  }
+}

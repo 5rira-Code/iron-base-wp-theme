@@ -1,0 +1,210 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 news
+================================================== */
+
+/*----------------------------------
+  news__container
+-----------------------------------*/
+.news__container {
+  display: flex;
+  align-items: flex-start;
+  @media (max-width: 900px) {
+    flex-direction: column;
+    gap: 37px;
+  }
+}
+
+/*----------------------------------
+  news__side
+-----------------------------------*/
+.news__side {
+  width: percent(264, 1100);
+  margin-block-start: rem(17px);
+  @media (max-width: 900px) {
+    width: 100%;
+    margin-block-start: 0;
+  }
+}
+
+.news__side--no-margin {
+  margin-block-start: 0;
+}
+
+.news__side--sticky {
+  position: sticky;
+  top: rem(200px);
+  @media (max-width: 900px) {
+    position: static;
+  }
+}
+
+.news__side__inner {
+  display: flex;
+  flex-direction: column;
+  gap: rem(62px);
+  @media (max-width: 900px) {
+    gap: rem(50px);
+  }
+}
+.news__nav {
+  display: flex;
+  flex-direction: column;
+  gap: rem(7px);
+  padding-inline-start: rem(20px);
+  @media (max-width: 900px) {
+    margin-inline-start: 14px;
+    gap: 13px;
+  }
+}
+.news__nav-title {
+  font-family: $base-font;
+  font-size: rem(14px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: $date-color;
+  @media (max-width: 767px) {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.news__navList {
+  display: flex;
+  flex-direction: column;
+  gap: rem(15px);
+  @media (max-width: 900px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 13px 40px;
+  }
+}
+/*----------------------------------
+  news下層ページの余白
+-----------------------------------*/
+/*---------------------------------------------------------------------*/
+.news__navItem a {
+  font-family: $base-font;
+  font-size: rem(14px);
+  font-weight: 500;
+  line-height: 1.8;
+  color: $date-color;
+  @media (max-width: 900px) {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.news__nav-title a.is-active {
+  color: $black;
+}
+
+.news__navItem a.is-active {
+  color: $black;
+}
+
+.news__nav-title {
+  position: relative;
+}
+.news__navMarker {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  right: calc(100% + #{rem(6px)});
+  display: inline-block;
+  aspect-ratio: 1 / 1;
+  width: rem(8px);
+  height: auto;
+  background-color: $navMarker;
+}
+
+/*----------------------------------
+  news__main
+-----------------------------------*/
+.news__main {
+  width: calc(100% - (percent(264, 1100) - #{rem(1px)}));
+  border-left: rem(1px) solid $date-color;
+  @media (max-width: 900px) {
+    width: 100%;
+    border: unset;
+  }
+}
+
+.news__list {
+  width: 93%;
+  margin-inline-start: auto;
+  @media (max-width: 900px) {
+    width: 88.06%;
+    margin-inline: auto;
+  }
+}
+
+.news__link {
+  display: block;
+  padding-block-end: rem(21px);
+  border-bottom: rem(1px) solid $border02-color;
+  @media (max-width: 900px) {
+    padding-block: 19px 13px;
+    &:first-child {
+      border-top: 1px solid $border02-color;
+    }
+  }
+}
+/*----------------------------------
+  2列目以降の上の余白
+-----------------------------------*/
+.news__item + .news__item .news__link {
+  padding-block-start: rem(29px);
+  @media (max-width: 900px) {
+    padding-block-start: 19px;
+  }
+}
+.news__meta {
+  display: flex;
+  align-items: center;
+  gap: rem(10px) rem(30px);
+  flex-wrap: wrap;
+  @media (max-width: 767px) {
+    gap: 13px;
+  }
+}
+
+.news__labels {
+  display: flex;
+  align-items: center;
+  gap: rem(10px) rem(20px);
+  flex-wrap: wrap;
+  @media (max-width: 767px) {
+    gap: 6px;
+  }
+}
+
+.news__headline {
+  font-family: $base-font;
+  font-size: rem(16px);
+  font-weight: 500;
+  line-height: calc(40 / 16);
+  margin-block-start: rem(17px);
+  @include lines-truncate(2);
+  @media (max-width: 767px) {
+    font-size: 14px;
+    line-height: 2;
+    margin-block-start: 17px;
+  }
+}
+
+/*----------------------------------
+  news__btn
+-----------------------------------*/
+.news__btn {
+  margin-block-start: rem(31px);
+  text-align: right;
+  @media (max-width: 900px) {
+    width: 88.06%;
+    margin-inline: auto;
+    margin-block-start: 32px;
+  }
+}

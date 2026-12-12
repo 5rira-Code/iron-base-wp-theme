@@ -1,0 +1,132 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 works-list
+================================================== */
+.works-list {
+  margin-block-start: rem(55px);
+  padding-block-end: rem(29px);
+  background-color: $white;
+  background: #f4f4f4;
+  border: rem(1px) solid #e0e0e0;
+  @media (max-width: 767px) {
+    margin-block-start: rem(28px);
+  }
+}
+
+/*----------------------------------
+  works-list__card
+-----------------------------------*/
+.works-list__card {
+  overflow: hidden;
+  width: 92.9091%;
+  margin-inline: auto;
+  @media (max-width: 767px) {
+    width: 79.201%;
+  }
+}
+
+.works-list__card a {
+  display: block;
+  padding-block: rem(50px);
+  border-bottom: rem(1px) solid #e2e2e2;
+  height: 100%;
+  @media (max-width: 767px) {
+    padding-block: rem(29px) rem(31px);
+  }
+}
+
+/*----------------------------------
+  works-list__link-inner
+-----------------------------------*/
+.works-list__link-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: rem(51px);
+  @media (max-width: 767px) {
+    gap: rem(18px);
+  }
+}
+
+.works-list__media {
+  aspect-ratio: 290 / 229;
+  max-width: rem(290px);
+  width: 100%;
+  @media (max-width: 767px) {
+    aspect-ratio: 120 / 90;
+    max-width: rem(120px);
+  }
+}
+
+.works-list__media img {
+  object-fit: cover;
+}
+
+/*----------------------------------
+  works-list__tag
+-----------------------------------*/
+.works-list__tag {
+  display: flex;
+  gap: rem(10px) rem(20px);
+  flex-wrap: wrap;
+}
+
+/*----------------------------------
+  works-list__heading
+-----------------------------------*/
+.works-list__heading {
+  @include lines-truncate(1);
+  font-size: rem(24px);
+  font-weight: 500;
+  line-height: calc(38 / 24);
+  margin-block-start: rem(29px);
+  @media (max-width: 767px) {
+    white-space: normal;
+    text-overflow: clip;
+    @include lines-truncate(3);
+    font-size: rem(14px);
+    line-height: 2;
+    margin-block-start: rem(8px);
+  }
+}
+
+/*----------------------------------
+  works-list__text
+-----------------------------------*/
+.works-list__text p {
+  @include lines-truncate(2);
+
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: calc(38 / 16);
+  color: $gray-font-color;
+  margin-block-start: rem(19px);
+  @media (max-width: 767px) {
+    display: none;
+  }
+}
+
+/*----------------------------------
+  works-list__date
+-----------------------------------*/
+.works-list__date {
+  margin-block-start: rem(22px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(5px);
+  }
+}
+
+/*----------------------------------
+  works-list__btn
+-----------------------------------*/
+.works-list__btn {
+  text-align: right;
+  width: 92.9091%;
+  margin-inline: auto;
+  margin-block-start: rem(50px);
+  @media (max-width: 767px) {
+    width: 79.201%;
+    margin-block-start: rem(30px);
+  }
+}

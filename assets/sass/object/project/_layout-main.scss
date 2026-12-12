@@ -1,0 +1,46 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/*----------------------------------
+  layout-main
+-----------------------------------*/
+/*----------------------------------
+  下層ページ
+-----------------------------------*/
+.layout-main--lower01 {
+  margin-block-start: rem(240px);
+  @media (max-width: 767px) {
+    margin-block-start: 160px;
+  }
+  @media (max-width: 500px) {
+    margin-block-start: 111px;
+  }
+}
+
+.layout-main--lowe02 {
+  margin-block-start: rem(280px);
+  @media (max-width: 767px) {
+    margin-block-start: 134px;
+  }
+}
+
+.layout-main--lower03 {
+  margin-block-start: rem(330px);
+  @media (max-width: 767px) {
+    margin-block-start: 121px;
+  }
+}
+
+.layout-main--lower04 {
+  margin-block-start: rem(201px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(91px);
+  }
+}
+
+.layout-main--lower05 {
+  margin-block-start: rem(209px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(91px);
+  }
+}

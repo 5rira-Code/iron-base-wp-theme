@@ -1,0 +1,96 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 page-fv
+================================================== */
+
+.page-fv__media {
+  position: relative;
+  aspect-ratio: 1270 / 514;
+  width: percent(1270, 1440);
+  height: auto;
+  height: rem(514px);
+  margin-inline-start: auto;
+  @media (max-width: 767px) {
+    aspect-ratio: 365 / 280;
+    width: percent(365, 375);
+    height: rem(280px);
+  }
+}
+
+.page-fv__pic {
+  display: block;
+  width: 100%;
+  height: inherit;
+}
+.page-fv__pic img {
+  object-fit: cover;
+}
+
+.page-fv__pic--detail {
+  @media (max-width: 767px) {
+    padding-block-start: rem(79px);
+    img {
+      aspect-ratio: 365 / 200;
+      // height: 200px;
+    }
+  }
+}
+
+.page-fv__pickup {
+  position: absolute;
+  top: rem(-1px);
+  left: rem(-1px);
+  display: block;
+  max-width: rem(500px);
+  width: 100%;
+  background-color: $white;
+  padding-inline-start: rem(49px);
+  padding-block-end: rem(51px);
+  @media (max-width: 767px) {
+    max-width: rem(190px);
+    padding: rem(8px) 0 rem(38px) rem(18px);
+  }
+}
+.page-fv__pickup--detail {
+  @media (max-width: 767px) {
+    max-width: rem(180px);
+    padding: rem(8px) rem(8px) rem(38px);
+  }
+}
+
+.page-fv__title {
+  font-family: $second-font;
+  font-size: rem(100px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  @media (max-width: 767px) {
+    font-size: rem(44px);
+  }
+}
+.page-fv__subtitle {
+  font-family: $base-font;
+  font-size: rem(20px);
+  font-weight: 700;
+  line-height: 1.2;
+  @media (max-width: 767px) {
+    font-size: rem(12px);
+    margin-block-start: rem(3px);
+  }
+}
+
+/* breadcrumb start----------------------------------
+  page-fv__breadcrumb
+-----------------------------------*/
+.page-fv__breadcrumb {
+  max-width: rem(1170px);
+  margin-block-start: rem(19px);
+  margin-inline-start: auto;
+  padding-inline: rem(10px);
+  text-align: right;
+  @media (max-width: 767px) {
+    margin-block-start: rem(9px);
+  }
+}

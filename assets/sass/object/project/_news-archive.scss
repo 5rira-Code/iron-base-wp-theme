@@ -1,0 +1,42 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 news-archive
+================================================== */
+.layout-news-archive {
+  margin-block-start: rem(57px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(30px);
+  }
+}
+
+.bg-slide {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 疑似要素で背景を作る */
+.bg-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #f2e665;
+
+  /* 初期位置：斜め下 */
+  transform: translate(-100%, 100%) rotate(-10deg);
+  transition: transform 0.8s ease;
+
+  z-index: 0;
+}
+
+/* 表示後 */
+.bg-slide.is-show::before {
+  transform: translate(0, 0) rotate(0);
+}
+
+/* 中身を前に出す */
+.bg-slide__inner {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,22 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 post
+================================================== */
+.post .tag-wrap {
+  margin-block-start: rem(40px);
+}
+
+.post .layout-main {
+  margin-block-start: rem(40px);
+}
+
+.post .news__main {
+  border-left: none;
+  width: 100%;
+}
+
+.post .news__list {
+  margin-inline-start: 0;
+}

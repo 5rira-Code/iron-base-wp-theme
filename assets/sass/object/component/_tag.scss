@@ -1,0 +1,32 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(4px);
+}
+
+.tag {
+  display: inline-block;
+  padding: px-to-em(5px, 11px) px-to-em(18px, 11px);
+  background-color: $tag01-bg;
+  font-size: rem(11px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: $tag01-color;
+  @media (max-width: 767px) {
+    padding: px-to-em(6px, 10px) px-to-em(15px, 10px) px-to-em(5px, 10px);
+    font-size: 10px;
+  }
+}
+
+.tag.is-active {
+  background-color: $border1;
+  color: $white;
+}
+
+.tag.tag--bg {
+  background-color: $white;
+}

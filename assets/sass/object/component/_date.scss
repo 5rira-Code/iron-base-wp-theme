@@ -1,0 +1,26 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+.c-date {
+  font-family: $base-font;
+  font-size: rem(12px);
+  font-weight: 700;
+  line-height: 1;
+  color: $date-color;
+  @media (max-width: 767px) {
+    font-size: 10px;
+  }
+}
+
+.c-date.c-date--small02 {
+  font-size: rem(11px);
+  letter-spacing: 0.02em;
+  @media (max-width: 767px) {
+    font-size: 10px;
+  }
+}
+
+.c-date.c-date--small03 {
+  font-size: rem(10px);
+  letter-spacing: 0.02em;
+}

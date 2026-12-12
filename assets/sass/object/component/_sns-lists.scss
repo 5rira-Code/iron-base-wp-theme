@@ -1,0 +1,16 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 sns-lists
+================================================== */
+.sns-lists {
+  display: flex;
+  align-items: center;
+  font-size: rem(22px);
+  color: $white;
+}
+
+.sns-list a {
+  padding: rem(10px);
+}

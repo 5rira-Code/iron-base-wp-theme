@@ -1,0 +1,44 @@
+
+//ブレイクポイントの値
+$breakpoints: (
+  sp: 375,
+  md: 768,
+  lg: 1024,
+  xl: 1440,
+);
+
+//メディアクエリー
+$mediaqueries: (
+  sp: "screen and (min-width: #{map-get($breakpoints,'sp')}px)",
+  md: "screen and (min-width: #{map-get($breakpoints,'md')}px)",
+  lg: "screen and (max-width: #{map-get($breakpoints,'lg')}px)",
+  xl: "screen and (min-width: #{map-get($breakpoints,'xl')}px)",
+);
+
+
+
+//===========================================
+//   レイアウト (単位は不要)
+//===========================================
+$pc-inner: 1040;  // pc版inner幅 
+$pc-sidePadding: 40; //pc版サイドのpadding
+$pc-inner-sum: calc($pc-inner + $pc-sidePadding * 2); 
+$pc-narrow-inner: 800; //狭いinner幅
+$pc-narrow-inner-sum: calc($pc-narrow-inner + $pc-sidePadding * 2); 
+$breakpoint: 768; // ブレイクポイント (pc版カンプとsp版カンプの境界)
+$sp-sidePadding: 20; //sp版サイドのpadding
+$pc-camp: 1440; // pc版のカンプサイズを入力
+$sp-camp: 375; // sp版のカンプサイズを入力
+$sp-inner: 600;
+$sp-inner-sum: calc($sp-inner + $sp-sidePadding * 2);
+
+$sm-breakpoint: 500; // small版ブレイクポイント
+
+
+//z-index
+$z-header: 100;
+$z-drawerIcon: 102;
+$z-drawer: 101;
+
+
+

@@ -1,0 +1,21 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 sticky-pane
+================================================== */
+.sticky-pane {
+  position: sticky;
+  top: rem(200px);
+  @media (max-width: 900px) {
+    position: static;
+  }
+}
+.sticky-pane.sticky-pane--mobile-static {
+  @media (max-width: 900px) {
+    position: sticky;
+  }
+  @media (max-width: 767px) {
+    position: static;
+  }
+}

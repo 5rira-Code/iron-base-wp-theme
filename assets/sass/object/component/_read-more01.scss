@@ -1,0 +1,41 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 read-more01
+================================================== */
+.read-more01 {
+  position: relative;
+  font-family: $base-font;
+  display: inline-flex;
+  align-items: center;
+  font-size: rem(14px);
+  font-weight: 500;
+  line-height: calc(40 / 14);
+  color: $black02;
+  padding-block: rem(10px);
+
+  &:hover .read-more01__inner {
+    background-size: 200% rem(1px);
+  }
+  i {
+    transition: transform 0.3s;
+  }
+
+  &:hover i {
+    transform: translateX(#{rem(5px)});
+  }
+}
+
+.read-more01__inner {
+  display: inline;
+  line-height: 1.5;
+  background: linear-gradient(to top, $blue rem(2px), transparent 99%) no-repeat;
+  transition: all 0.5s ease-out;
+  background-position: 0% 100%;
+  background-size: 0% rem(1px);
+}
+
+.read-more01__inner i {
+  transform: translateX(#{rem(2px)});
+}

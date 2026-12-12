@@ -1,0 +1,77 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 about-swiper
+================================================== */
+
+.about-swiper__swiper-container,
+.about-swiper__swiper,
+.about-swiper__swiper-wrapper,
+.about-swiper__swiper-slide {
+  position: relative;
+}
+.about-swiper__swiper-slide {
+  position: relative;
+  aspect-ratio: 480 / 400;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  @media (max-width: 767px) {
+    aspect-ratio: 180 / 150;
+    max-width: 180px;
+  }
+}
+
+.about-swiper__swiper-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* ← 0.4〜0.6で調整 */
+  pointer-events: none;
+}
+
+.about-swiper__swiper-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 180, 255, 0.12); /* 青寄り */
+  /* background: rgba(0, 255, 160, 0.10); */ /* 緑寄り（こっちに切替可） */
+  mix-blend-mode: screen; /* ほんのり寒色ニュアンス */
+  pointer-events: none;
+}
+
+.about-swiper__swiper-slide img {
+  object-fit: cover;
+}
+
+//位置のreset
+.swiper-button-prev,
+.swiper-button-next,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+  top: unset;
+  bottom: unset;
+  left: unset;
+  right: unset;
+  margin: 0;
+  padding: 0;
+}
+//それぞれのページネーション
+.swiper-pagination-bullets.swiper-pagination-horizontal
+  .swiper-pagination-bullet {
+  opacity: 1;
+}
+//activeな部分
+.swiper-pagination-bullets.swiper-pagination-horizontal
+  .swiper-pagination-bullet-active {
+}
+
+// =============================
+// ページネーション (progressbar)
+// =============================
+//位置の設定と外枠
+.swiper-pagination-progressbar.swiper-pagination-horizontal {
+}
+//activeな部分
+.swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+}

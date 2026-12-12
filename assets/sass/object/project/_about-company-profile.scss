@@ -1,0 +1,84 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+/* ==================================================
+  🎯 about-company-profile
+================================================== */
+.about-company-profile {
+  background-color: $gray-bg;
+  padding-block: 76px 137px;
+  @media (max-width: 767px) {
+    padding-block: 64px 80px;
+  }
+}
+.layout-about-company-profile {
+  margin-block-start: 120px;
+  @media (max-width: 767px) {
+    margin-block-start: 80px;
+  }
+}
+.about-company-profile__tableWrap {
+  margin-block-start: 32px;
+  @media (max-width: 767px) {
+    margin-block-start: 10px;
+  }
+}
+.about-company-profile__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.about-company-profile__row {
+  border-bottom: 1px solid $border02-color;
+  @media (max-width: 767px) {
+    display: block;
+    padding-block: 13px;
+  }
+}
+
+.about-company-profile__head,
+.about-company-profile__data {
+  padding-block: 28px;
+  font-family: $base-font;
+  font-size: 16px;
+  line-height: calc(45 / 16);
+  text-align: left;
+  @media (max-width: 767px) {
+    padding-block: 0;
+    display: block;
+    width: 100%;
+    font-size: 14px;
+    line-height: 2.5;
+  }
+}
+
+.about-company-profile__head {
+  width: percent(170, 1100);
+  font-weight: 500;
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+.about-company-profile__data {
+  width: auto;
+  font-weight: 400;
+}
+.about-company-profile__list {
+  @media (max-width: 767px) {
+    margin-block-start: 10px;
+  }
+}
+.about-company-profile__item {
+  line-height: calc(20 / 14);
+}
+.about-company-profile__item span {
+  @media (max-width: 767px) {
+    display: block;
+  }
+}
+
+.about-company-profile__item:not(:first-child) {
+  margin-block-start: 21px;
+  @media (max-width: 767px) {
+    margin-block-start: 10px;
+  }
+}

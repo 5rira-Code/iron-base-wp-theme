@@ -1,0 +1,12 @@
+@use '../../foundation';
+@use '../../global' as *;
+
+/* ==================================================
+  🎯 single-news
+================================================== */
+.layout-single-news-detail {
+  margin-block-start: rem(59px);
+  @media (max-width: 767px) {
+    margin-block-start: rem(16px);
+  }
+}

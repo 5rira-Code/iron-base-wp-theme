@@ -1,0 +1,13 @@
+@use "../../foundation";
+@use "../../global" as *;
+
+.top-heading {
+  font-family: $second-font;
+  font-size: rem(70px);
+  font-weight: 700;
+  line-height: 1;
+  @media (max-width: 767px) {
+    font-size: 38px;
+    line-height: calc(40 / 38);
+  }
+}
